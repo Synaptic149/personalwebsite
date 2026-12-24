@@ -18,9 +18,9 @@ export const siteConfig = {
   socialImage: "/og-image.png",
   email: "hello@devsahay.com",
   /** The call to action in the header, the menu and the footer. */
-  action: { label: "Open to EE internships & collaborations", href: "/contact/" },
+  action: { label: "Get in touch", href: "/contact/" },
   /** The short line beside the status dot in the header and hero. Leave empty to hide both. */
-  availability: "Booking projects for February 2027",
+  availability: "Open to EE internships & collaborations",
   /** The contact form. It stays disabled until `enabled` is true and `action` is set. */
   contact: {
     enabled: false,
@@ -31,10 +31,8 @@ export const siteConfig = {
     
   ],
   socials: [
-    { label: "Instagram", href: "#" },
-    { label: "Behance", href: "#" },
-    { label: "Dribbble", href: "#" },
-    { label: "LinkedIn", href: "#" },
+    { label: "GitHub", href: "https://github.com/Synaptic149" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/devsahay/" },
   ],
 };
 
@@ -44,10 +42,9 @@ export interface NavLink {
 }
 
 export const navigation: NavLink[] = [
-  { label: "Work", href: "/work/" },
-  { label: "Services", href: "/services/" },
-  { label: "Studio", href: "/studio/" },
-  { label: "Journal", href: "/journal/" },
+  { label: "Projects", href: "/work/" },
+  { label: "About", href: "/studio/" },
+  { label: "Notes", href: "/journal/" },
   { label: "Contact", href: "/contact/" },
 ];
 
@@ -58,16 +55,16 @@ export interface NavColumn {
 
 export const footerNavigation: NavColumn[] = [
   {
-    title: "Studio",
+    title: "Site",
     links: [
-      { label: "Work", href: "/work/" },
-      { label: "Studio", href: "/studio/" },
-      { label: "Journal", href: "/journal/" },
+      { label: "Projects", href: "/work/" },
+      { label: "About", href: "/studio/" },
+      { label: "Notes", href: "/journal/" },
       { label: "Contact", href: "/contact/" },
     ],
   },
   {
-    title: "Services",
+    title: "Focus Areas",
     links: services.map((service) => ({ label: service.title, href: `/services/#${service.key}` })),
   },
 ];
