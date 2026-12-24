@@ -1,7 +1,6 @@
 ---
 import Hero from "@/components/home/Hero.astro";
 import Manifesto from "@/components/home/Manifesto.astro";
-import Proof from "@/components/home/Proof.astro";
 import ServicesList from "@/components/home/ServicesList.astro";
 import WorkStack from "@/components/home/WorkStack.astro";
 import EntryCard from "@/components/journal/EntryCard.astro";
@@ -21,7 +20,6 @@ const entries = (await getJournal()).slice(0, 3);
   <WorkStack work={featured} total={work.length} />
   <Manifesto />
   <ServicesList work={work} />
-  <Proof />
   {
     entries.length > 0 && (
       <section class="section pt-0" aria-labelledby="journal-title">

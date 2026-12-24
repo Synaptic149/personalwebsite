@@ -1,10 +1,10 @@
 /** Homepage copy. */
 export const hero = {
-  lines: ["We make brands", "impossible", "to scroll past."],
+  lines: ["I build hardware,", "circuits,", "and practical systems."],
   /** The line that ends in the capsule of cycling project covers. */
   capsuleLine: 1,
   intro:
-    "Lucenta is an independent design studio for companies that would rather be seen. Identity, digital, packaging and campaigns, made by one small team in Lisbon and New York.",
+    "Dev Sahay is an Electrical Engineering student at Oregon Tech's Portland Metro campus, exploring digital logic, embedded systems, and hands-on hardware builds.",
 };
 
 export const selectedWork = {
@@ -16,31 +16,23 @@ export const selectedWork = {
 /** The paragraph that lights up word by word as it scrolls past. */
 export const manifesto = {
   /** Read out by screen readers; the section has no visible heading. */
-  label: "About the studio",
-  text: "Most brands are polite. They blend in, play it safe and get forgotten by Friday. We think clarity is braver than noise: one idea, said with total conviction, in colour you can feel from across the street.",
-  link: { label: "Meet the studio", href: "/studio/" },
+  label: "About me",
+  text: "Most things are easier to understand when you take them apart and build them yourself.",
+  link: { label: "About me", href: "/studio/" },
 };
 
 export const servicesBlock = {
-  title: "Five ways in",
-  link: { label: "All services", href: "/services/" },
+  title: "Focus areas",
+  link: { label: "View focus areas", href: "/services/" },
 };
 
 export const figures = [
-  { value: 12, suffix: "", label: "Years in practice" },
-  { value: 140, suffix: "+", label: "Brands launched" },
-  { value: 26, suffix: "", label: "Industry awards" },
-  { value: 18, suffix: "", label: "People, two studios" },
+  { value: 2026, suffix: "", label: "Started EE at Oregon Tech" },
+  { value: 18, suffix: "+", label: "Months in robotics outreach" },
+
 ];
 
-export const testimonial = {
-  quote:
-    "They found the one idea in our business we had stopped noticing, then made the whole brand about it. Wholesale doubled before the new bags were even on shelves.",
-  name: "Inês Moreira",
-  role: "Founder, Halden Roasters",
-};
-
 export const journalBlock = {
-  title: "Notes from the studio",
-  link: { label: "Read the journal", href: "/journal/" },
+  title: "Notes & lab log",
+  link: { label: "Read the notes", href: "/journal/" },
 };
