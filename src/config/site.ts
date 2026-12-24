@@ -1,24 +1,24 @@
 import { services } from "@/config/services";
 
 export const siteConfig = {
-  name: "Lucenta",
+  name: "Dev Sahay",
   /** The company's full name, used in the footer and the legal line. */
-  legalName: "Lucenta Studio Ltd",
-  tagline: "Brand and digital design studio",
+  legalName: "Dev Sahay",
+  tagline: "Electrical Engineering Student",
   /** A sentence under the logo in the footer. */
   summary:
-    "An independent design studio in Lisbon and New York, building brands, websites and packaging that are impossible to scroll past.",
-  title: "Lucenta - An Astro theme for design studios, agencies and portfolios",
+    "Electrical Engineering student at Oregon Tech in the Portland metro area, building hardware, digital logic, and hands-on engineering projects.",
+  title: "Dev Sahay — Electrical Engineering Student",
   description:
-    "Lucenta is an independent brand and digital design studio in Lisbon and New York. We make identities, websites, packaging and campaigns for companies that would rather be seen.",
-  siteUrl: "https://lucenta.xocoweb.workers.dev",
+    "Personal site and engineering portfolio of Dev Sahay, an Electrical Engineering student at Oregon Tech's Portland Metro campus.",
+  siteUrl: "https://www.devsahay.com/",
   language: "en",
-  locale: "en_GB",
-  dateLocale: "en-GB",
+  locale: "en_US",
+  dateLocale: "en-US",
   socialImage: "/og-image.png",
-  email: "hello@example.com",
+  email: "hello@devsahay.com",
   /** The call to action in the header, the menu and the footer. */
-  action: { label: "Start a project", href: "/contact/" },
+  action: { label: "Open to EE internships & collaborations", href: "/contact/" },
   /** The short line beside the status dot in the header and hero. Leave empty to hide both. */
   availability: "Booking projects for February 2027",
   /** The contact form. It stays disabled until `enabled` is true and `action` is set. */
@@ -28,18 +28,7 @@ export const siteConfig = {
     method: "post",
   },
   studios: [
-    {
-      city: "Lisbon",
-      address: ["Rua das Flores 28", "1200-195 Lisboa"],
-      phone: "+351 000 000 000",
-      timeZone: "Europe/Lisbon",
-    },
-    {
-      city: "New York",
-      address: ["87 Kent Avenue", "Brooklyn, NY 11249"],
-      phone: "(123) 000-0100",
-      timeZone: "America/New_York",
-    },
+    
   ],
   socials: [
     { label: "Instagram", href: "#" },
