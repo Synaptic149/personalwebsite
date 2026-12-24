@@ -1,10 +1,10 @@
 /** The disciplines a project can be tagged with. They drive the filters on the work index. */
 export const disciplines = {
-  identity: { label: "Brand identity" },
-  digital: { label: "Digital" },
-  packaging: { label: "Packaging" },
-  campaign: { label: "Campaign" },
-  spatial: { label: "Spatial" },
+  identity: { label: "Electrical Engineering" },
+  digital: { label: "Web & Systems Operations" },
+  packaging: { label: "Outreach & Coordination" },
+  campaign: { label: "3D CAD Modeling" },
+  spatial: { label: "Video Editing" },
 } as const;
 
 export type Discipline = keyof typeof disciplines;
