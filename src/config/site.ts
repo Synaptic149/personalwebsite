@@ -43,6 +43,7 @@ export interface NavLink {
 
 export const navigation: NavLink[] = [
   { label: "Projects", href: "/work/" },
+  { label: "Services", href: "/services/" },
   { label: "About", href: "/studio/" },
   { label: "Notes", href: "/journal/" },
   { label: "Contact", href: "/contact/" },
@@ -58,6 +59,7 @@ export const footerNavigation: NavColumn[] = [
     title: "Site",
     links: [
       { label: "Projects", href: "/work/" },
+      { label: "Services", href: "/services/" },
       { label: "About", href: "/studio/" },
       { label: "Notes", href: "/journal/" },
       { label: "Contact", href: "/contact/" },
