@@ -2,6 +2,7 @@ import { defineCollection, reference } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { journalCategoryKeys } from "@/config/journal";
+import { companyRoleKeys } from "@/config/roles";
 import { disciplineKeys } from "@/config/work";
 
 /** Entries live in a folder each, so the folder name is the id that references use. */
@@ -20,6 +21,7 @@ const work = defineCollection({
       headline: z.string().max(60),
       summary: z.string().min(40).max(240),
       disciplines: z.array(z.enum(disciplineKeys)).min(1),
+      role: z.enum(companyRoleKeys).optional(),
       sector: z.string(),
       year: z.number().int(),
       location: z.string().optional(),

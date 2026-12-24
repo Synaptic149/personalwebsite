@@ -3,6 +3,7 @@ title: Hawkbot1cs Website
 headline: Nonprofit Website Refresh
 summary: A new identity and packaging range for a Lisbon roaster that only roasts in the morning, built around the one thing their customers already loved.
 disciplines: [digital]
+role: leadWebDeveloper
 sector: Coffee roaster
 year: 2025
 location: Lisbon

@@ -1,0 +1,250 @@
+---
+import { Image } from "astro:assets";
+import Icon from "@/components/ui/Icon.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { companyRoles } from "@/config/roles";
+import { education, experience } from "@/config/resume";
+import { getWork, workHref } from "@/lib/work";
+
+const work = await getWork();
+const roleExperience = experience.map(({ role, highlights }) => ({
+  ...companyRoles[role],
+  highlights,
+  projects: work.filter((project) => project.data.role === role),
+}));
+---
+
+<BaseLayout
+  title="Resume"
+  description="Experience and education for Dev Sahay, an Electrical Engineering student at Oregon Tech."
+>
+  <section class="shell pt-[calc(var(--header-h)+clamp(3rem,7vw,7rem))]">
+    <h1 class="display display-xxl">
+      <span class="mask-line" style="--i:1"><span>Resume</span></span>
+    </h1>
+
+    <section class="mt-[clamp(3rem,7vw,6rem)]" aria-labelledby="experience-title">
+      <h2 id="experience-title" class="display display-lg reveal">Experience</h2>
+      <div class="mt-8 border-t border-line">
+        {roleExperience.map((entry) => (
+          <details class="resume-entry reveal">
+            <summary class="resume-summary">
+              <span class="resume-organization">
+                <h3 class="display display-md">{entry.company}</h3>
+                <p class="resume-role mt-1 text-ink-2">{entry.title}</p>
+              </span>
+              <span class="resume-toggle" aria-hidden="true"></span>
+            </summary>
+
+            <div class="resume-content">
+              {entry.projects[0] && (
+                <a href={workHref(entry.projects[0])} class="resume-project group block">
+                  <div class="media resume-image">
+                    <Image
+                      src={entry.projects[0].data.cover}
+                      alt={entry.projects[0].data.coverAlt}
+                      widths={[800, 1400, 2000, 2400]}
+                      sizes="(min-width: 110rem) 105rem, 100vw"
+                      class="zoom-img"
+                    />
+                  </div>
+                  <p class="mt-4 flex items-center justify-between gap-4">
+                    <span>
+                      <span class="font-semibold">{entry.projects[0].data.title}</span>
+                      <span class="ml-2 text-ink-2">{entry.projects[0].data.headline}</span>
+                    </span>
+                    <Icon name="arrow-up-right" class="size-5" />
+                  </p>
+                </a>
+              )}
+
+              <div class="resume-detail-grid">
+                {entry.highlights.length > 0 && (
+                  <section aria-label={`${entry.title} highlights`}>
+                    <h4 class="meta">Highlights</h4>
+                    <ul class="resume-highlights">
+                      {entry.highlights.map((highlight) => <li>{highlight}</li>)}
+                    </ul>
+                  </section>
+                )}
+
+                {entry.projects.length > 1 && (
+                  <section aria-label={`More projects at ${entry.company}`}>
+                    <h4 class="meta">More projects</h4>
+                    <ul class="resume-more-projects">
+                      {entry.projects.slice(1).map((project) => (
+                        <li>
+                          <a href={workHref(project)} class="resume-more-link">
+                            <span>
+                              <span class="display text-xl">{project.data.title}</span>
+                              <span class="ml-3 text-mute">{project.data.headline}</span>
+                            </span>
+                            <Icon name="arrow-right" class="size-5" />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+              </div>
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="section pb-[clamp(5rem,10vw,10rem)]" aria-labelledby="education-title">
+      <h2 id="education-title" class="display display-lg reveal">Education</h2>
+      <ul class="mt-8 border-t border-line">
+        {education.map((item) => (
+          <li class="education-entry reveal">
+            <div>
+              <h3 class="display display-md">{item.program}</h3>
+              <p class="mt-1 text-ink-2">{item.institution} · {item.campus}</p>
+            </div>
+            <p class="meta">Started {item.started}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </section>
+</BaseLayout>
+
+<style>
+  .education-entry {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .resume-entry {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .resume-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1.5rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .resume-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .resume-summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  .resume-role {
+    font-size: 1rem;
+  }
+
+  .resume-toggle {
+    position: relative;
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+  }
+
+  .resume-toggle::before,
+  .resume-toggle::after {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 1rem;
+    height: 1px;
+    background: currentColor;
+    content: "";
+    transform: translate(-50%, -50%);
+    transition: transform 0.25s ease;
+  }
+
+  .resume-toggle::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  .resume-entry[open] .resume-toggle::after {
+    transform: translate(-50%, -50%);
+  }
+
+  .resume-content {
+    padding-bottom: 2rem;
+  }
+
+  .resume-image {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .resume-highlights {
+    margin-top: 0.75rem;
+    display: grid;
+    gap: 0.65rem;
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+
+  .resume-more-projects {
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .resume-more-projects li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .resume-more-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1rem;
+    transition: padding 0.5s var(--ease-out-expo);
+  }
+
+  .resume-more-link:hover {
+    padding-inline: 0.75rem;
+  }
+
+  .resume-project:focus-visible,
+  .resume-more-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 5px;
+  }
+
+  .resume-detail-grid {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 48rem) {
+    .education-entry {
+      grid-template-columns: minmax(12rem, 0.8fr) 1.2fr;
+      gap: 3rem;
+      padding-block: 2rem;
+    }
+
+    .resume-summary {
+      padding-block: 2rem;
+    }
+
+    .resume-image {
+      aspect-ratio: 21 / 9;
+    }
+
+    .resume-detail-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .education-entry {
+      align-items: baseline;
+    }
+  }
+</style>
